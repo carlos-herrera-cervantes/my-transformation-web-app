@@ -41,7 +41,14 @@
                             <th>
                                 <div>
                                     <button @onclick="PreviousPage">&#60;</button>
-                                    <label>@currentPage</label>
+                                    @if (pages.Count > 1)
+                                    {
+                                        <label>Page @currentPage of @pages.Count</label>
+                                    }
+                                    else
+                                    {
+                                        <label>Page @currentPage</label>
+                                    }
                                     <button @onclick="NextPage">&#62;</button>
                                 </div>
                             </th>
